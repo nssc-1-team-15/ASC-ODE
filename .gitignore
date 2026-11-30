@@ -39,3 +39,7 @@ build
 
 docs/_build
 demos/output*.txt
+
+# Python cache and generated experiment outputs
+__pycache__/
+/experiments/*/results/
