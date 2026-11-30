@@ -11,8 +11,9 @@ project:
   github: https://github.com/nssc-1-team-15/ASC-ODE   # change to your fork
   toc:
     - file: sites/intro.md
-    - file: sites/timesteppers.md
     - file: sites/plot_styleguide.md
+    - file: sites/timesteppers.md
+    - file: sites/exercise17_2.md
     # add more pages of your user manual here, e.g.
     # - file: timesteppers.md
 

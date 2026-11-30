@@ -80,7 +80,7 @@ def plot_convergence(errors_by_method, output_path, title, expected_orders):
         axis.loglog(steps, errors[0] * (steps / steps[0])**expected, "--",
                     color=color, alpha=0.75)
 
-    axis.set(xlabel=r"Step size $\tau$", ylabel=r"Maximum state error $E_{\max}$",
+    axis.set(xlabel=r"Step size $\tau_N=T/N$", ylabel=r"Maximum state error $E_{\max}$",
              title=title)
     axis.legend(frameon=False)
     save_figure(figure, output_path)

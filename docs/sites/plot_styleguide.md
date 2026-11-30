@@ -1,68 +1,39 @@
 # Plot style guide
 
-Use this guide for plots created in ASC-ODE demos, documentation, and reports. The reference is the mass–spring phase portrait in `docs/pictures/massspring_phase.png`.
+ASC-ODE plots use a consistent style so numerical trajectories, exact solutions, and error trends are easy to compare. The shared settings and colors are defined in `plot/style.py`; reusable loaders and chart helpers are in `plot/plot_helper.py`.
 
-```{image} ../pictures/massspring_phase.png
-:alt: Reference phase portrait: a blue solid numerical trajectory, a dark gray dashed exact solution, subtle grid, and a marked start point
+```{image} ../pictures/ex_17_2/phase.png
+:alt: ASC-ODE mass-spring phase portrait with a numerical path, exact path, and marked initial state
 :width: 70%
 :align: center
 ```
 
-## Visual principles
+## Visual language
 
-- Keep the plotting area white and uncluttered. Use a light gray grid to help readers estimate values without competing with the data.
-- Use a clear blue for the computed numerical solution (`#2D7BE0` is a close match to the reference).
-- Show reference or exact solutions in dark gray (`#555555`) with a dashed line. Use both color and line style to distinguish it from computed results.
-- Use consistent, sufficiently thick lines: about `2.5` points for a main trajectory and `2.0` points for a comparison curve.
-- Label every axis with the quantity and, where useful, its unit. Use concise sentence case; for example, `Time (s)`, `Position`, and `Velocity`.
-- Add a legend when multiple series appear. Use descriptive names such as `Numerical solution` and `Exact solution`, not generic labels such as `data`.
-- Mark initial conditions or important events directly on the plot when they help explain the solution. Keep annotations short and place them clear of the curves.
-- Prefer explaining the result in the surrounding text or figure caption instead of adding a large title inside the axes. Add an axes title only when the plot must stand alone.
+- Use a white plotting area, restrained gray axes, and a light gray grid.
+- Use the shared blue (`BLUE`, `#2D7BE0`) for a main numerical solution and charcoal (`CHARCOAL`, `#555555`) with a dashed line for an exact or reference solution.
+- For multiple numerical methods, use the shared `SERIES_PALETTE` and keep each method's color consistent across figures. Use line style or markers as an additional distinction.
+- Use the shared typography, line widths, and grid by calling `apply_plot_style()` before creating figures. The helper module applies it on import.
+- Label axes with the variable and, where relevant, units. Add a legend when multiple series appear; use meaningful labels such as “Explicit Euler” and “Exact solution.”
+- Mark initial or final states when they clarify the trajectory. Keep titles concise and let captions explain the experiment.
 
-## Reuse the project style in Python
+## Plot types
 
-Use the shared helper in `../../plot` instead of copying style settings into each script. It defines the reference blue, neutral comparison color, and Matplotlib defaults. From a script in the repository, apply it before creating figures:
+**Time histories** show state components against time. Use separate panels when components have different units or scales; if they share one axis, explain how color, shade, and legend entries map to components and methods.
+
+**Phase plots** show one state component against another. Mark the initial condition and, when useful, the computed endpoint. Equal axis scaling is only appropriate when it supports the interpretation of the quantities.
+
+**Convergence plots** show maximum error against the step size $\tau_N=T/N$ on logarithmic axes. Include expected-order reference slopes, and state how error and observed order are defined in the surrounding text. Put the step-count values in the plot title; for a single run, include the specific count in the legend, such as $\tau_{64}=4\pi/64$.
+
+## Reusing the project helpers
+
+The helpers in `plot/plot_helper.py` load named-column CSV data, save figures at 250 dpi with tight bounds, and create time-history, phase, and convergence plots. See `experiments/ex_17_2/run.py` for the experiment-specific workflow. For custom plots:
 
 ```python
 from plot.style import BLUE, CHARCOAL, apply_plot_style
 
 apply_plot_style()
+# Create the figure with Matplotlib, using the shared colors and labels.
 ```
 
-Use `BLUE` for the computed numerical solution and `CHARCOAL` for exact or reference curves. Add project-wide plot settings to this module so all scripts can share them.
-
-For a phase portrait, keep the numerical solution and exact/reference solution visually distinct and show the initial state:
-
-```python
-fig, ax = plt.subplots(figsize=(8, 8), layout="constrained")
-ax.plot(position_num, velocity_num, color=BLUE, label="Numerical solution")
-ax.plot(position_exact, velocity_exact, color=CHARCOAL, linestyle="--",
-        linewidth=2.0, label="Exact solution")
-ax.scatter(position_num[0], velocity_num[0], color=BLUE, s=55, zorder=3)
-ax.annotate("Start", (position_num[0], velocity_num[0]),
-            xytext=(8, 8), textcoords="offset points", color="#55534F")
-ax.set_xlabel("Position")
-ax.set_ylabel("Velocity")
-ax.legend(loc="upper center", ncol=2, frameon=False)
-```
-
-Use equal axis scaling only when the axes represent commensurate quantities or when preserving geometric shape is important. Position and velocity have different units in a dimensional model, so equal scaling is a deliberate visual choice rather than a default.
-
-## Comparing methods and plotting time histories
-
-When comparing several numerical methods, keep the exact/reference solution dashed and neutral. Give each numerical method a distinct color from a color-blind-friendly palette, and use distinct line styles or markers as a second visual cue. Reuse each method's color consistently across figures. Label the method and, where it matters, the step size in the legend.
-
-For time histories, use time on the horizontal axis and label each state variable with its name and units. If position and velocity have very different scales or units, use separate panels instead of putting them on one axis. Avoid smoothing or interpolation that could hide numerical behavior; plot the computed samples with lines and use markers when the step locations matter.
-
-## Exporting figures
-
-- Use PNG at `dpi=200` or higher for documentation and slides; use SVG or PDF for publication-quality vector output when the target supports it.
-- Pass `bbox_inches="tight"` to avoid clipping labels and legends.
-- Use a descriptive filename that identifies the system and plot, such as `mass_spring_phase.png` or `mass_spring_time_history.png`.
-- Keep text readable at the final display size. Check that labels, legend entries, and line styles remain clear after the figure is embedded in a page.
-
-Example:
-
-```python
-fig.savefig("mass_spring_phase.png", dpi=250, bbox_inches="tight")
-```
+Save documentation figures as PNG at 200 dpi or higher; use SVG or PDF when vector output is useful. Use descriptive filenames and check that text and line styles remain legible at the size shown in the documentation.

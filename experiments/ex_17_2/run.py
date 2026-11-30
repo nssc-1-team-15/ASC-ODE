@@ -18,19 +18,26 @@ RESULTS = Path(__file__).parent / "results"
 METHODS = {"explicit-euler": ("Explicit Euler", 1),  # name: (label, order)
            "improved-euler": ("Improved Euler", 2)}
 
-# end time (multiple of pi): step sizes; the first one is used to compare the methods
-PLOT_STEPS = {2: [0.2, 0.1, 0.05], 4: [0.2, 0.1, 0.05], 20: [0.1, 0.05, 0.01]}
-STEPS_CONVERGENCE = [0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001]
+# end time (multiple of pi): power-of-two step counts; first N compares methods
+PLOT_N = {2: [32, 64, 128], 4: [64, 128, 256], 20: [512, 1024, 8192]}
+CONVERGENCE_N = [64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384]
 
 
-def solve_ode(method, dt, t_end_pi):
-    """Run the C++ solver and return its columns time, position, velocity."""
-    path = RESULTS / "data" / f"{method}_dt{dt:g}_t{t_end_pi:g}pi.csv"
+def solve_ode(method, n, t_end_pi):
+    """Run N uniform steps and return time, position, and velocity columns."""
+    t_end = t_end_pi * math.pi
+    tau = t_end / n
+    path = RESULTS / "data" / f"{method}_N{n}_t{t_end_pi:g}pi.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
-    command = [ROOT / "build" / "test_ode", method, str(dt), str(t_end_pi * math.pi)]
+    command = [ROOT / "build" / "test_ode", method, str(tau), str(t_end)]
     with path.open("w") as stream:
         subprocess.run(command, stdout=stream, check=True)
     return csv_to_np(path)
+
+
+def tau_label(n):
+    """Format the step size as tau_N = T/N, with its actual step count."""
+    return rf"$\tau_{{{n}}}$"
 
 
 def exact_solution(time):
@@ -52,37 +59,42 @@ def plot_solutions(solutions, folder, title):
     plot_phase_plot(solutions, reference, folder / "phase.png", title)
 
 
-def convergence(steps, t_end_pi):
+def convergence(step_counts, t_end_pi):
     """Print the errors and observed orders, and plot error against step size."""
+    t_end = t_end_pi * math.pi
+    taus = [t_end / n for n in step_counts]
     errors = {}
     for method, (label, _) in METHODS.items():
-        values = [max_error(solve_ode(method, dt, t_end_pi)) for dt in steps]
-        errors[label] = dict(zip(steps, values))
+        values = [max_error(solve_ode(method, n, t_end_pi)) for n in step_counts]
+        errors[label] = dict(zip(taus, values))
 
-        orders = np.diff(np.log(values)) / np.diff(np.log(steps))
-        print(f"\n{label}, t_end = {t_end_pi}pi\n      dt   max error   order")
-        for dt, error, order in zip(steps, values, [np.nan, *orders]):
-            print(f"{dt:8g}  {error:10.3e}  {order:6.2f}")
+        orders = np.diff(np.log(values)) / np.diff(np.log(taus))
+        print(f"\n{label}, t_end = {t_end_pi}pi\n      N   tau_N   max error   order")
+        for n, tau, error, order in zip(step_counts, taus, values, [np.nan, *orders]):
+            print(f"{n:6d}  {tau:8.5g}  {error:10.3e}  {order:6.2f}")
 
-    plot_convergence(errors, RESULTS / f"convergence_t{t_end_pi}pi.png",
-                     f"Convergence (t_end = {t_end_pi}π)", dict(METHODS.values()))
+    plot_convergence(errors, RESULTS / f"convergence_t{t_end_pi}pi.png", "",
+                     dict(METHODS.values()))
 
 
 def main():
-    for t_end_pi, steps in PLOT_STEPS.items():
+    for t_end_pi, step_counts in PLOT_N.items():
         folder = RESULTS / f"t{t_end_pi}pi"
-        runs = {m: {dt: solve_ode(m, dt, t_end_pi) for dt in steps} for m in METHODS}
+        runs = {m: {n: solve_ode(m, n, t_end_pi) for n in step_counts} for m in METHODS}
 
-        # one figure per method: influence of the step size
+        # one figure per method: influence of the step count
         for method, (label, _) in METHODS.items():
-            plot_solutions({f"dt={dt:g}": s for dt, s in runs[method].items()},
-                           folder / method, f"{label} (t_end = {t_end_pi}π)")
+            plot_solutions({f"{label}, {tau_label(n)}": solution
+                            for n, solution in runs[method].items()},
+                           folder / method, "")
 
         # comparison of the methods at the largest step size
-        plot_solutions({label: runs[m][steps[0]] for m, (label, _) in METHODS.items()},
-                       folder / "compare", f"dt = {steps[0]:g} (t_end = {t_end_pi}π)")
+        first_n = step_counts[0]
+        plot_solutions({f"{label}, {tau_label(first_n)}": runs[m][first_n]
+                        for m, (label, _) in METHODS.items()},
+                       folder / "compare", "")
 
-    convergence(STEPS_CONVERGENCE, 4)
+    convergence(CONVERGENCE_N, 4)
 
 
 if __name__ == "__main__":
