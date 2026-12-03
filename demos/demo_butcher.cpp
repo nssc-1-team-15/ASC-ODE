@@ -26,4 +26,12 @@ int main()
   Vector<> radau_c(2), radau_w(2);
   GaussRadau(radau_c, radau_w);
   printTableau("Two-point Radau IIA", radau_c);
+
+  Vector<> gauss3_c(3), gauss3_w(3);
+  GaussLegendre(gauss3_c, gauss3_w);
+  printTableau("Three-stage Gauss-Legendre", gauss3_c);
+
+  Vector<> radau3_c(3), radau3_w(3);
+  GaussRadau(radau3_c, radau3_w);
+  printTableau("Three-point Radau IIA", radau3_c);
 }
