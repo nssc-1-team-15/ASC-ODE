@@ -20,6 +20,3 @@ target_link_libraries (demo_legendre PUBLIC nanoblas)
 
 add_executable (demo_pendulum demos/demo_pendulum.cpp)
 target_link_libraries (demo_pendulum PUBLIC nanoblas)
-
-add_executable (test_implicit_rk demos/test_implicit_rk.cpp)
-target_link_libraries (test_implicit_rk PUBLIC nanoblas)
