@@ -1,4 +1,4 @@
-"""Run and plot Runge-Kutta methods using the project plotting style."""
+"""Run and plot implicit and explicit Runge-Kutta methods using project styling."""
 
 import argparse
 import math
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = Path(__file__).resolve().parent / "rk_results"
+OUTPUT = Path(__file__).resolve().parent / "implicit_rk_results"
 import sys
 sys.path.insert(0, str(ROOT))
 from plot.style import CHARCOAL, SERIES_PALETTE, apply_plot_style
@@ -76,9 +76,9 @@ def plot_problem(problem, output_dir, group_title, methods, group_filename):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    executable_name = "test_rk.exe" if os.name == "nt" else "test_rk"
+    executable_name = "test_implicit_rk.exe" if os.name == "nt" else "test_implicit_rk"
     parser.add_argument("--executable", type=Path, default=ROOT / "build" / executable_name,
-                        help="path to the compiled test_rk executable")
+                        help="path to the compiled test_implicit_rk executable")
     parser.add_argument("--steps", type=int, default=100,
                         help="uniform steps per problem; fewer steps make method differences clearer")
     parser.add_argument("--output", type=Path, default=OUTPUT, help="CSV and plot output directory")
