@@ -88,7 +88,7 @@ def main():
     executable_name = "test_rk.exe" if os.name == "nt" else "test_rk"
     parser.add_argument("--executable", type=Path, default=ROOT / "build" / executable_name,
                         help="path to the compiled test_rk executable")
-    parser.add_argument("--steps", type=int, default=100,
+    parser.add_argument("--steps", type=int, default=30,
                         help="step count for the harmonic oscillator")
     parser.add_argument("--capacitor-steps", type=int, default=150,
                         help="step count for the 50 Hz circuit source")
