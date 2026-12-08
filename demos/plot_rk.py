@@ -39,37 +39,46 @@ def capacitor_exact(time):
 
 
 def plot_problem(problem, output_dir, group_title, methods, group_filename):
-    figure, axes = plt.subplots(2, 1, figsize=(10, 8), sharex=True, layout="constrained")
-    reference_time = np.linspace(0.0, 1.0 if problem == "capacitor" else 4.0 * math.pi, 4000)
     first_data = load(output_dir / f"{problem}_{methods[0]}.csv")
     steps = len(first_data) - 1
     if problem == "capacitor":
-        axes[0].plot(reference_time, capacitor_exact(reference_time), "--", color=CHARCOAL,
+        figure, axis = plt.subplots(figsize=(11, 5), layout="constrained")
+        reference_time = np.linspace(0.0, 1.0, 8000)
+        axis.plot(reference_time, capacitor_exact(reference_time), "--", color=CHARCOAL,
                      linewidth=2, label="Exact solution")
-        axes[0].set_ylabel("Voltage [V]")
-        axes[1].plot(reference_time, reference_time, "--", color=CHARCOAL,
-                     linewidth=2, label="Exact time state")
-        axes[1].set_ylabel("Time state [s]")
+        axis.set_ylabel("Capacitor voltage [V]")
         title = "RC circuit: capacitor voltage"
     else:
-        axes[0].plot(reference_time, np.cos(reference_time), "--", color=CHARCOAL,
-                     linewidth=2, label="Exact position")
-        axes[1].plot(reference_time, -np.sin(reference_time), "--", color=CHARCOAL,
-                     linewidth=2, label="Exact velocity")
-        axes[0].set_ylabel("Position")
-        axes[1].set_ylabel("Velocity")
-        title = "Harmonic oscillator"
+        figure, axis = plt.subplots(figsize=(7, 7), layout="constrained")
+        phase = np.linspace(0.0, 4.0 * math.pi, 2000)
+        axis.plot(np.cos(phase), -np.sin(phase), "--", color=CHARCOAL,
+                  linewidth=2, label="Exact phase orbit")
+        title = f"Harmonic oscillator — {methods[0]} (N={steps})"
 
     for method, color in zip(methods, SERIES_PALETTE[:2]):
         data = load(output_dir / f"{problem}_{method}.csv")
-        axes[0].plot(data["time"], data["value1"], color=color, label=method)
-        axes[1].plot(data["time"], data["value2"], color=color, label=method)
-    for axis in axes:
+        if problem == "capacitor":
+            axis.plot(data["time"], data["value1"], color=color, label=method)
+        else:
+            axis.plot(data["value1"], data["value2"], color=color, label=method)
+    if problem == "capacitor":
         axis.grid(True)
-        axis.legend(frameon=False, ncol=2)
-    axes[-1].set_xlabel("Time [s]")
-    figure.suptitle(f"{title} — {group_title} (N={steps})")
-    output = output_dir / f"{problem}_{group_filename}.png"
+        axis.set_xlabel("Time [s]")
+        handles, labels = axis.get_legend_handles_labels()
+        figure.legend(handles, labels, loc="center left", bbox_to_anchor=(1.01, 0.5),
+                      frameon=False)
+    else:
+        axis.scatter(1.0, 0.0, color=CHARCOAL, s=48, zorder=4, label="Initial state")
+        axis.set(xlabel="Position", ylabel="Velocity")
+        axis.set_aspect("equal", adjustable="box")
+        axis.grid(True)
+        axis.legend(frameon=False)
+    if problem == "capacitor":
+        figure.suptitle(f"{title} — {group_title} (N={steps})")
+        output = output_dir / f"{problem}_{group_filename}.png"
+    else:
+        figure.suptitle(title)
+        output = output_dir / f"{problem}_phase-{methods[0]}.png"
     figure.savefig(output, dpi=250, bbox_inches="tight")
     plt.close(figure)
 
@@ -80,14 +89,27 @@ def main():
     parser.add_argument("--executable", type=Path, default=ROOT / "build" / executable_name,
                         help="path to the compiled test_rk executable")
     parser.add_argument("--steps", type=int, default=100,
-                        help="uniform steps per problem; fewer steps make method differences clearer")
+                        help="step count for the harmonic oscillator")
+    parser.add_argument("--capacitor-steps", type=int, default=150,
+                        help="step count for the 50 Hz circuit source")
     parser.add_argument("--output", type=Path, default=OUTPUT, help="CSV and plot output directory")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    subprocess.run([str(args.executable), str(args.output), str(args.steps)], check=True)
-    for problem in ("capacitor", "oscillator"):
-        for group_title, methods, filename in METHOD_GROUPS:
-            plot_problem(problem, args.output, group_title, methods, filename)
+    subprocess.run([str(args.executable), str(args.output), str(args.steps),
+                    str(args.capacitor_steps)], check=True)
+    problems = ["oscillator"]
+    if args.capacitor_steps > 0:
+        problems.insert(0, "capacitor")
+    for problem in problems:
+        if problem == "capacitor":
+            for group_title, methods, filename in METHOD_GROUPS:
+                for method in methods:
+                    plot_problem(problem, args.output, group_title, (method,),
+                                 f"{filename}-{method}")
+        else:
+            for group_title, methods, filename in METHOD_GROUPS:
+                for method in methods:
+                    plot_problem(problem, args.output, group_title, (method,), filename)
     print(f"Plots saved in {args.output}")
 
 

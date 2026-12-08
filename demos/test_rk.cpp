@@ -148,9 +148,11 @@ void solve(const std::string& problem, const Method& method,
 int main(int argc, char* argv[]) {
     try {
         const std::filesystem::path outputDir = argc > 1 ? argv[1] : "rk_results";
-        const int steps = argc > 2 ? std::stoi(argv[2]) : 100;
-        if (argc > 3 || steps <= 0) {
-            std::cerr << "Usage: " << argv[0] << " [output_directory] [positive_step_count]\n";
+        const int oscillatorSteps = argc > 2 ? std::stoi(argv[2]) : 100;
+        const int capacitorSteps = argc > 3 ? std::stoi(argv[3]) : 150;
+        if (argc > 4 || oscillatorSteps <= 0 || capacitorSteps < 0) {
+            std::cerr << "Usage: " << argv[0]
+                      << " [output_directory] [oscillator_steps] [capacitor_steps]\n";
             return 1;
         }
         std::filesystem::create_directories(outputDir);
@@ -160,12 +162,13 @@ int main(int argc, char* argv[]) {
         const double endTime = 1.0;
         const auto methods = makeMethods();
         for (const auto& method : methods) {
-            solve("capacitor", method,
-                  std::make_shared<CapacitorVoltage>(resistance, capacitance),
-                  Vector<>({0.0, 0.0}), endTime, steps, outputDir);
+            if (capacitorSteps > 0)
+                solve("capacitor", method,
+                      std::make_shared<CapacitorVoltage>(resistance, capacitance),
+                      Vector<>({0.0, 0.0}), endTime, capacitorSteps, outputDir);
             solve("oscillator", method,
                   std::make_shared<HarmonicOscillator>(),
-                  Vector<>({1.0, 0.0}), 4.0 * std::numbers::pi, steps, outputDir);
+                  Vector<>({1.0, 0.0}), 4.0 * std::numbers::pi, oscillatorSteps, outputDir);
         }
     } catch (const std::exception& error) {
         std::cerr << "Runge-Kutta demo failed: " << error.what() << '\n';
