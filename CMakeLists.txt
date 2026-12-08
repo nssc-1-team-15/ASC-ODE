@@ -23,3 +23,6 @@ target_link_libraries (demo_butcher PUBLIC nanoblas)
 
 add_executable (demo_pendulum demos/demo_pendulum.cpp)
 target_link_libraries (demo_pendulum PUBLIC nanoblas)
+
+add_executable (test_rk demos/test_rk.cpp)
+target_link_libraries (test_rk PUBLIC nanoblas)
