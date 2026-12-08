@@ -47,7 +47,7 @@ def main():
         temporary_path = Path(temporary)
         for n in ordered_steps:
             run_dir = temporary_path / str(n)
-            subprocess.run([str(args.executable), str(run_dir), str(n)],
+            subprocess.run([str(args.executable), str(run_dir), str(n), "0"],
                            check=True, stdout=subprocess.DEVNULL)
             for method in EXPECTED_ORDERS:
                 errors[method].append(max_error(run_dir / f"oscillator_{method}.csv"))
