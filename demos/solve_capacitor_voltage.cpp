@@ -3,7 +3,7 @@
 // when handed a stepper and a number of steps N (over the command line)
 // it integrates the ODE and saves the graphs points in output
 // example use:
-// ./solve_capacitor_voltage ImplicitEuler
+// ./solve_capacitor_voltage ImplicitEuler 100 1 1
 
 #include <iostream>
 #include <fstream>
@@ -79,15 +79,17 @@ void solve(TimeStepper& stepper, int N, std::ofstream& outfile)
 
 int main(int argc, char* argv[])
 {
-    if (argc != 3)
+    if (argc != 5)
     {
         std::cerr << "Usage: " << argv[0]
-                  << " <solver> <N>\n";
+                  << " <solver> <N> <R> <C>\n";
         return 1;
     }
 
     const std::string solver_name = argv[1];
     const int N = std::stoi(argv[2]);
+    const double R = std::stod(argv[3]);
+    const double C = std::stod(argv[4]);
 
     if (N <= 0)
     {
@@ -95,8 +97,8 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    const double R = 1.0;
-    const double C = 1.0;
+    //const double R = 1.0;
+    //const double C = 1.0;
     //const double C = 1e-6;
 
     auto rhs = std::make_shared<CapacitorVoltage>(R, C);
