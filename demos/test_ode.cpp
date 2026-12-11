@@ -56,8 +56,8 @@ int main()
   // ImplicitRungeKutta stepper(rhs, Gauss2a, Gauss2b, Gauss2c);
 
   // 3-stage Gauss-Legendre, points tabulated, compute a and b
-  auto [Gauss3a,Gauss3b] = computeABfromC (Gauss3c);
-  ImplicitRungeKutta stepper(rhs, Gauss3a, Gauss3b, Gauss3c);
+  //auto [Gauss3a,Gauss3b] = computeABfromC (Gauss3c);
+  //ImplicitRungeKutta stepper(rhs, Gauss3a, Gauss3b, Gauss3c);
 
   /*
   // Gauss-Legendre of arbitrary order
