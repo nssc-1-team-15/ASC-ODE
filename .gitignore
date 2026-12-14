@@ -48,3 +48,7 @@ demos/output*.txt
 # Python cache and generated experiment outputs
 __pycache__/
 /experiments/*/results/
+/experiments/*/*/results/
+/demos/rk_results/
+output*.txt
+
