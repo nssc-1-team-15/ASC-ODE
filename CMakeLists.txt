@@ -29,3 +29,12 @@ target_link_libraries (demo_pendulum PUBLIC nanoblas)
 
 add_executable (test_rk demos/test_rk.cpp)
 target_link_libraries (test_rk PUBLIC nanoblas)
+
+add_executable (demo_arenstorf demos/demo_arenstorf.cpp)
+target_link_libraries (demo_arenstorf PUBLIC nanoblas)
+
+add_executable (demo_bogacki_shampine demos/demo_bogacki_shampine.cpp)
+target_link_libraries (demo_bogacki_shampine PUBLIC nanoblas)
+
+add_executable (demo_oregonator demos/demo_oregonator.cpp)
+target_link_libraries (demo_oregonator PUBLIC nanoblas)
