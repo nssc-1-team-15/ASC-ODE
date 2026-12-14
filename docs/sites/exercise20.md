@@ -87,13 +87,13 @@ cd experiments/ex_20/
 ...
 ```
 
-**Bogacki–Shampine orders** — uses `demo_bogacki-shampine`
+**Bogacki–Shampine orders** — uses `demo_bogacki_shampine`
 
 ```bash
 python3 bs_orders/run.py
 ```
 
-**Adaptive step-size control** — uses `demo_bogacki-shampine`
+**Adaptive step-size control** — uses `demo_bogacki_shampine`
 
 ```bash
 python3 step_size_control/run.py
