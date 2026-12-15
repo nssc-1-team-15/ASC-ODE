@@ -1,12 +1,12 @@
 # Exercise 19.5: Runge–Kutta methods
 
-Visual report for the six methods implemented in `demos/test_rk.cpp`. The figures and CSV files are included in `docs/results/ex_19_5` so they can be viewed without rebuilding the project. The scripts are `demos/plot_rk.py` and `demos/measure_rk_convergence.py`.
+Visual report for the six methods implemented in `demos/test_rk.cpp`. The figures are included in `docs/pictures/ex_19_5` so they can be viewed without rebuilding the project. CSV data can be regenerated with `demos/test_rk.cpp` and `demos/measure_rk_convergence.py`.
 
 ## 1. Compare the implemented methods
 
 We compare two- and three-stage Gauss–Legendre, two- and three-stage Radau IIA. Additionally we showcase the explicit midpoint (RK2), and classical RK4 that will be implemented later on. The mass–spring example has exact state $(y_1,y_2)=(\cos t,-\sin t)$. The RC example solves $U_C'=(\cos(100\pi t)-U_C)/(RC)$ with $R=C=1$ and $U_C(0)=0$; its source has frequency 50 Hz.
 
-The RC run uses $N=150$ over one second. This gives only three steps per source cycle, so coarse-grid phase and amplitude errors are visible. Each method has its own voltage plot; the dashed curve is the exact solution.
+The RC run uses $N=150$ over one second. This gives only three steps per source cycle, so coarse-grid phase and amplitude errors are visible. Each method has its own voltage plot, showing the final 0.1 seconds; the dashed curve is the exact solution.
 
 
 ### Capacitor voltage
@@ -17,20 +17,8 @@ The RC run uses $N=150$ over one second. This gives only three steps per source 
 :align: center
 ```
 
-```{figure} ../pictures/ex_19_5/capacitor_gauss-legendre-GaussLegendre3.png
-:alt: Gauss–Legendre 3 capacitor voltage
-:width: 85%
-:align: center
-```
-
 ```{figure} ../pictures/ex_19_5/capacitor_gauss-radau-GaussRadau2.png
 :alt: Radau IIA 2 capacitor voltage
-:width: 85%
-:align: center
-```
-
-```{figure} ../pictures/ex_19_5/capacitor_gauss-radau-GaussRadau3.png
-:alt: Radau IIA 3 capacitor voltage
 :width: 85%
 :align: center
 ```
@@ -57,20 +45,8 @@ Each plot shows velocity against position over two periods, using $N=30$ steps o
 :align: center
 ```
 
-```{figure} ../pictures/ex_19_5/oscillator_phase-GaussLegendre3.png
-:alt: Gauss–Legendre 3 phase portrait
-:width: 85%
-:align: center
-```
-
 ```{figure} ../pictures/ex_19_5/oscillator_phase-GaussRadau2.png
 :alt: Radau IIA 2 phase portrait
-:width: 85%
-:align: center
-```
-
-```{figure} ../pictures/ex_19_5/oscillator_phase-GaussRadau3.png
-:alt: Radau IIA 3 phase portrait
 :width: 85%
 :align: center
 ```
@@ -87,16 +63,6 @@ Each plot shows velocity against position over two periods, using $N=30$ steps o
 :align: center
 ```
 
-| Method | Capacitor CSV | Oscillator CSV |
-|---|---|---|
-| Gauss–Legendre 2 | [data](../results/ex_19_5/data/capacitor_GaussLegendre2.csv) | [data](../results/ex_19_5/data/oscillator_GaussLegendre2.csv) |
-| Gauss–Legendre 3 | [data](../results/ex_19_5/data/capacitor_GaussLegendre3.csv) | [data](../results/ex_19_5/data/oscillator_GaussLegendre3.csv) |
-| Radau IIA 2 | [data](../results/ex_19_5/data/capacitor_GaussRadau2.csv) | [data](../results/ex_19_5/data/oscillator_GaussRadau2.csv) |
-| Radau IIA 3 | [data](../results/ex_19_5/data/capacitor_GaussRadau3.csv) | [data](../results/ex_19_5/data/oscillator_GaussRadau3.csv) |
-| Explicit midpoint RK2 | [data](../results/ex_19_5/data/capacitor_ExplicitMidpointRK2.csv) | [data](../results/ex_19_5/data/oscillator_ExplicitMidpointRK2.csv) |
-| Classical RK4 | [data](../results/ex_19_5/data/capacitor_ClassicalRK4.csv) | [data](../results/ex_19_5/data/oscillator_ClassicalRK4.csv) |
-
-The CSV files contain time, numerical state, exact state, and pointwise Euclidean error. 
 ## 2. Recover the Butcher tableaus from the nodes
 
 `computeABfromC(c)` integrates the Lagrange basis polynomials through the supplied nodes to construct $A$ and $b$. We ran it with the nodes for two- and three-stage Gauss–Legendre and Radau IIA. The resulting coefficients reproduce the corresponding Butcher tableaus. `demos/demo_butcher.cpp` prints the generated coefficients for direct comparison. The Radau nodes include the endpoint $c_s=1$.
@@ -157,7 +123,7 @@ For the oscillator on $[0,4\pi]$, we use $E_{\max}=\max_n\|y_n-y(t_n)\|_2$. The 
 :align: center
 ```
 
-At very small steps, truncation error approaches floating-point roundoff. The errors stop decreasing smoothly and observed orders become noisy; this is especially visible for the higher-order methods. Full step-by-step measurements are in [`convergence.csv`](../results/ex_19_5/data/convergence.csv).
+At very small steps, truncation error approaches floating-point roundoff. The errors stop decreasing smoothly and observed orders become noisy; this is especially visible for the higher-order methods. Full step-by-step measurements can be regenerated with `demos/measure_rk_convergence.py`.
 
 ## 4. ExplicitRungeKutta
 
