@@ -41,10 +41,8 @@ docs/_build
 demos/output*.txt
 
 
-experiments/ex_17_4/electric_circuit/output*.txt
-experiments/ex_17_4/electric_circuit/results/*
-experiments/ex_17_4/mass-spring/results/*
-experiments/ex_17_4/mass-spring/output*.txt
+/experiments/ex_17_4/*/output*.txt
+/experiments/ex_17_4/*/results/*
 
 
 # Python cache and generated experiment outputs
