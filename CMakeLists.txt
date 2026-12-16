@@ -19,3 +19,6 @@ target_link_libraries (demo_autodiff PUBLIC nanoblas)
 add_executable (demo_legendre demos/demo_legendre.cpp)
 target_link_libraries (demo_legendre PUBLIC nanoblas)
 
+add_executable (energy_constraints demos/energy_constraints.cpp)
+target_include_directories (energy_constraints PRIVATE mechsystem)
+target_link_libraries (energy_constraints PRIVATE nanoblas)
