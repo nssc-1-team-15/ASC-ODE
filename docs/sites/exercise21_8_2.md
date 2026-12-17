@@ -1,7 +1,5 @@
-# Exercise 21.8.2 — Energy and constraints
-
+# Energy and constraints
 ## Pendulum energy over 2,000 seconds
-
 A 1 kg weight on a 1 m rod starts at rest at $\alpha_0=1$ rad. With
 $g=9.81\,\mathrm{m/s^2}$, the energy relative to the lowest point is
 
@@ -22,7 +20,6 @@ in each 20-second interval (1,000 steps). The largest absolute deviation is
 0.677 mJ for Crank–Nicolson and 4.085 mJ for Störmer–Verlet.
 
 ## Stability of a fixed-end chain
-
 Eight equal masses ($m=1$ kg) move longitudinally between two fixed walls,
 connected by nine equal springs ($k=100$ N/m). For displacements from equilibrium,
 the matrix in $\ddot x=-Ax$ has diagonal $2k/m$ and adjacent entries $-k/m$.
@@ -51,7 +48,6 @@ velocity updates around one position update, reusing the last acceleration.
 For each tested time-step, we start the chain in its highest-frequency vibration pattern with zero initial velocity. We then simulate 500 steps and check whether the overall displacement increases by more than a relative tolerance of $10^{-8}$. If it does, we consider the time-step unstable. The experimentally determined stability limit agrees with the theoretical prediction.
 
 ## Constrained pendulum
-
 With the pivot at the origin and positive $z$ upward, the unit pendulum obeys
 
 $$

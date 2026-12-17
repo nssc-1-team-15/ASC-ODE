@@ -1,4 +1,4 @@
-# Exercise 19.5: Runge–Kutta methods
+# Runge–Kutta methods
 Visual report for the six methods implemented in `demos/test_rk.cpp`. The figures are included in `docs/pictures/ex_19_5` so they can be viewed without rebuilding the project. CSV data can be regenerated with `demos/test_rk.cpp` and `demos/measure_rk_convergence.py`.
 
 ## 1. Compare the implemented methods
