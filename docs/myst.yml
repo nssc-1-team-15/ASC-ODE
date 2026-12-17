@@ -15,6 +15,9 @@ project:
     - file: sites/timesteppers.md
     - file: sites/exercise17_2.md
     - file: sites/exercise17_4.md
+    - file: sites/exercise18_5.md
+    - file: sites/exercise18_6.md
+    - file: sites/exercise19_5.md
     - file: sites/embeddedTimesteppers.md
     - file: sites/exercise20.md
     - file: sites/exercise21_8_1.md
