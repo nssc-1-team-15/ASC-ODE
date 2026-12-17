@@ -43,3 +43,6 @@ target_link_libraries (demo_bogacki_shampine PUBLIC nanoblas)
 
 add_executable (demo_oregonator demos/demo_oregonator.cpp)
 target_link_libraries (demo_oregonator PUBLIC nanoblas)
+
+add_executable (demo_gauss_legendre demos/demo_gauss_legendre.cpp)
+target_link_libraries (demo_gauss_legendre PUBLIC nanoblas)
