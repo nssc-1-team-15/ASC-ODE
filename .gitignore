@@ -40,6 +40,15 @@ build
 docs/_build
 demos/output*.txt
 
+
+/experiments/ex_17_4/*/output*.txt
+/experiments/ex_17_4/*/results/*
+
+
 # Python cache and generated experiment outputs
 __pycache__/
 /experiments/*/results/
+/experiments/*/*/results/
+/demos/rk_results/
+output*.txt
+

@@ -11,12 +11,16 @@ ORANGE = "#D17A22"
 CHARCOAL = "#555555"
 GRID = "#E2E0DB"
 LABEL = "#55534F"
-SERIES_PALETTE = (BLUE, ORANGE, "#2A9D8F", "#9467BD")
+TEAL = "#2A9D8F"
+PURPLE = "#9467BD"
+RED = "#B23A48"
+SERIES_PALETTE = (BLUE, ORANGE, TEAL, PURPLE, RED)
 
 
 def apply_plot_style() -> None:
     """Apply the project's standard white background, typography, and grid."""
     plt.rcParams.update({
+        "axes.prop_cycle": plt.cycler(color=SERIES_PALETTE),
         "font.family": "DejaVu Sans",
         "font.size": 12,
         "axes.labelsize": 14,
