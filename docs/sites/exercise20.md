@@ -94,8 +94,6 @@ The table compares these contributions with the eigenvalue of largest magnitude 
 | $45.02$ (before burst) | $-8.23\times10^2$ | $+3.99\times10^2$ | $-1.3\times10^{-2}$ | $-4.24\times10^2$ |
 | $51.64$ (after burst) | $-6.06\times10^5$ | $+3.96\times10^2$ | $-6.6\times10^{-3}$ | $-6.06\times10^5$ |
 
-At these times, $-4k_4c_3$ is negligible; just before a burst, $+k_3c_1$ substantially offsets $-k_2c_2$. The full Jacobian has a mode whose perturbation magnitude falls to $1/e$ in about $4.3\times10^{-5}$ time units between bursts and $1.7\times10^{-6}$ just after a burst. Meanwhile, the visible bursts are about $58$ time units apart. This large separation of decay and oscillation times is what makes the system stiff: the explicit solver must take small steps to handle the short decay time, even when the visible concentrations change slowly.
-
 For a mode $z'=\lambda z$, the exact solution over a step is
 
 $$
