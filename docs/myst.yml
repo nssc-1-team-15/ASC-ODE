@@ -17,6 +17,7 @@ project:
     - file: sites/exercise17_4.md
     - file: sites/embeddedTimesteppers.md
     - file: sites/exercise20.md
+    - file: sites/exercise21_8_2.md
     # add more pages of your user manual here, e.g.
     # - file: timesteppers.md
 

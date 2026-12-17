@@ -8,6 +8,7 @@ include_directories(src nanoblas/src)
 
 add_subdirectory (nanoblas)
 
+add_subdirectory (mechsystem)
 
 add_executable (test_ode demos/test_ode.cpp)
 target_link_libraries (test_ode PUBLIC nanoblas)
@@ -20,6 +21,10 @@ target_link_libraries (demo_autodiff PUBLIC nanoblas)
 
 add_executable (demo_legendre demos/demo_legendre.cpp)
 target_link_libraries (demo_legendre PUBLIC nanoblas)
+
+add_executable (energy_constraints demos/energy_constraints.cpp)
+target_include_directories (energy_constraints PRIVATE mechsystem)
+target_link_libraries (energy_constraints PRIVATE nanoblas)
 
 add_executable (demo_butcher demos/demo_butcher.cpp)
 target_link_libraries (demo_butcher PUBLIC nanoblas)
