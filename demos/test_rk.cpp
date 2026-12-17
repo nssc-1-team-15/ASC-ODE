@@ -148,7 +148,7 @@ void solve(const std::string& problem, const Method& method,
 int main(int argc, char* argv[]) {
     try {
         const std::filesystem::path outputDir = argc > 1 ? argv[1] : "rk_results";
-        const int oscillatorSteps = argc > 2 ? std::stoi(argv[2]) : 100;
+        const int oscillatorSteps = argc > 2 ? std::stoi(argv[2]) : 30;
         const int capacitorSteps = argc > 3 ? std::stoi(argv[3]) : 150;
         if (argc > 4 || oscillatorSteps <= 0 || capacitorSteps < 0) {
             std::cerr << "Usage: " << argv[0]
