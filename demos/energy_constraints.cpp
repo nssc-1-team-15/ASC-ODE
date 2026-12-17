@@ -95,7 +95,7 @@ namespace
     auto stable = [&](double h) {
       Vector<> x(n), v(n), a(n);
       chain.getState(x, v, a);
-      auto amplitude = [](VectorView<double> positions) {
+      auto amplitude = [n](VectorView<double> positions) {
         double sum = 0;
         for (int i = 0; i < n; ++i)
           sum += std::pow(positions(i) - (i+1), 2);
